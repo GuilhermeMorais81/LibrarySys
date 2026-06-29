@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="havev2" directorySegmentName="seg_0" id="D63C6FA7-EE2E-8860-91ED-E7CDB9B08510">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:26:04 UTC</createdTime>
+<ownerDesignName>DbModel</ownerDesignName>
+<engineerTo>
+<item key="D824B43C-9247-5125-BACD-E8205B9E76EE" value="true"/>
+</engineerTo>
+<sourcePk>82AF6238-283F-32E9-CA3C-EBB0E2AC2FE4</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>721B8850-8DD1-DFC1-9442-D1859E437865</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>F1E39EF8-ED9F-02F6-582C-B7FCCA517CD7</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

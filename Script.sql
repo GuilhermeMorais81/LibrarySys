@@ -1,0 +1,170 @@
+
+CREATE TABLE [Author] 
+    (
+     [AuthorId] UNIQUEIDENTIFIER NOT NULL , 
+     [Name] NVARCHAR (160) NOT NULL , 
+     [Country] NVARCHAR (160) NOT NULL 
+    )
+GO
+
+ALTER TABLE [Author] ADD CONSTRAINT [Author_PK] PRIMARY KEY CLUSTERED ([AuthorId])
+     WITH (
+     ALLOW_PAGE_LOCKS = ON , 
+     ALLOW_ROW_LOCKS = ON )
+GO
+
+CREATE TABLE [Book] 
+    (
+     [AuthorId] UNIQUEIDENTIFIER NOT NULL , 
+     [BookId] UNIQUEIDENTIFIER NOT NULL , 
+     [Title] NVARCHAR (160) NOT NULL , 
+     [ReleaseYear] SMALLINT NOT NULL , 
+     [Price] DECIMAL (6,2) NOT NULL 
+    )
+GO 
+
+ALTER TABLE [Book]
+ADD CONSTRAINT [UQ_AUTHOR_BOOK] UNIQUE([AuthorId], [BookId])
+
+
+CREATE NONCLUSTERED INDEX [Book__IDX] ON [Book] 
+    ( 
+     [AuthorId] 
+    ) 
+GO
+
+ALTER TABLE [Book] ADD CONSTRAINT [Book_PK] PRIMARY KEY CLUSTERED ([BookId])
+     WITH (
+     ALLOW_PAGE_LOCKS = ON , 
+     ALLOW_ROW_LOCKS = ON )
+GO
+
+CREATE TABLE [BookInventory] 
+    (
+     [BookInventoryId] UNIQUEIDENTIFIER NOT NULL , 
+     [Quantity] SMALLINT , 
+     [BookId] UNIQUEIDENTIFIER NOT NULL 
+    )
+GO
+
+ALTER TABLE [BookInventory] ADD CONSTRAINT [BookInventory_PK] PRIMARY KEY CLUSTERED ([BookInventoryId])
+     WITH (
+     ALLOW_PAGE_LOCKS = ON , 
+     ALLOW_ROW_LOCKS = ON )
+GO
+
+
+ALTER TABLE [BookInventory] ADD CONSTRAINT [BookInventory_Book_UN] UNIQUE NONCLUSTERED ([BookId])
+GO
+
+CREATE TABLE [Order] 
+    (
+     [UserId] UNIQUEIDENTIFIER NOT NULL , 
+     [OrderId] UNIQUEIDENTIFIER NOT NULL , 
+     [TotalValue] DECIMAL (8,2) NOT NULL 
+    )
+GO
+
+ALTER TABLE [Order] ADD CONSTRAINT [Order_PK] PRIMARY KEY CLUSTERED ([OrderId])
+     WITH (
+     ALLOW_PAGE_LOCKS = ON , 
+     ALLOW_ROW_LOCKS = ON )
+GO
+
+CREATE TABLE [OrderItem] 
+    (
+     [OrderId] UNIQUEIDENTIFIER NOT NULL , 
+     [BookId] UNIQUEIDENTIFIER NOT NULL , 
+     [OrderItemId] UNIQUEIDENTIFIER NOT NULL , 
+     [Quantity] TINYINT NOT NULL 
+    )
+GO
+
+ALTER TABLE [OrderItem] ADD CONSTRAINT [OrderItem_PK] PRIMARY KEY CLUSTERED ([OrderItemId])
+     WITH (
+     ALLOW_PAGE_LOCKS = ON , 
+     ALLOW_ROW_LOCKS = ON )
+GO
+
+CREATE TABLE [User] 
+    (
+     [UserId] UNIQUEIDENTIFIER NOT NULL , 
+     [Name] NVARCHAR (160) NOT NULL , 
+     [PasswordHash] VARCHAR (60) NOT NULL , 
+     [Email] VARCHAR (160) NOT NULL 
+    )
+GO
+
+ALTER TABLE [User] ADD CONSTRAINT [User_PK] PRIMARY KEY CLUSTERED ([UserId])
+     WITH (
+     ALLOW_PAGE_LOCKS = ON , 
+     ALLOW_ROW_LOCKS = ON )
+GO
+
+ALTER TABLE [User] ADD CONSTRAINT [User__UN] UNIQUE NONCLUSTERED ([Email])
+GO
+
+ALTER TABLE [Book] 
+    ADD CONSTRAINT [Book_Author_FK] FOREIGN KEY 
+    ( 
+     [Author_AuthorId]
+    ) 
+    REFERENCES [Author] 
+    ( 
+     [AuthorId] 
+    ) 
+    ON DELETE NO ACTION 
+    ON UPDATE NO ACTION 
+GO
+
+ALTER TABLE [BookInventory] 
+    ADD CONSTRAINT [BookInventory_Book_FK] FOREIGN KEY 
+    ( 
+     [BookId]
+    ) 
+    REFERENCES [Book] 
+    ( 
+     [BookId] 
+    ) 
+    ON DELETE NO ACTION 
+    ON UPDATE NO ACTION 
+GO
+
+ALTER TABLE [Order] 
+    ADD CONSTRAINT [Order_User_FK] FOREIGN KEY 
+    ( 
+     [UserId]
+    ) 
+    REFERENCES [User] 
+    ( 
+     [UserId] 
+    ) 
+    ON DELETE NO ACTION 
+    ON UPDATE NO ACTION 
+GO
+
+ALTER TABLE [OrderItem] 
+    ADD CONSTRAINT [OrderItem_Book_FK] FOREIGN KEY 
+    ( 
+     [BookId]
+    ) 
+    REFERENCES [Book] 
+    ( 
+     [BookId] 
+    ) 
+    ON DELETE NO ACTION 
+    ON UPDATE NO ACTION 
+GO
+
+ALTER TABLE [OrderItem] 
+    ADD CONSTRAINT [OrderItem_Order_FK] FOREIGN KEY 
+    ( 
+     [OrderId]
+    ) 
+    REFERENCES [Order] 
+    ( 
+     [OrderId] 
+    ) 
+    ON DELETE NO ACTION 
+    ON UPDATE NO ACTION 
+GO

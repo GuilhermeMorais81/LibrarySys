@@ -1,0 +1,99 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="2D5DB79A-3100-C52F-51CA-C673857E3A22" name="Book">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 17:31:33 UTC</createdTime>
+<ownerDesignName>DbModel</ownerDesignName>
+<engineerTo>
+<item key="D824B43C-9247-5125-BACD-E8205B9E76EE" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="AuthorId" id="9BF76A48-4C7F-E1B6-0AE9-803B69CC033B">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 18:53:17 UTC</createdTime>
+<generatorID>40A8B16F-83D3-6866-5735-67B3C3AC0691</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<engineerTo>
+<item key="D824B43C-9247-5125-BACD-E8205B9E76EE" value="true"/>
+</engineerTo>
+<referedAttribute>42DB067A-E366-350A-9921-DB70B4115278</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT057</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="BookId" id="4581C241-153F-662F-897C-26B5D830A974">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 17:31:41 UTC</createdTime>
+<ownerDesignName>DbModel</ownerDesignName>
+<engineerTo>
+<item key="D824B43C-9247-5125-BACD-E8205B9E76EE" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT057</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Title" id="BE4DA545-75F0-C9D1-085E-6A9B4704BBF1">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 17:32:01 UTC</createdTime>
+<ownerDesignName>DbModel</ownerDesignName>
+<engineerTo>
+<item key="D824B43C-9247-5125-BACD-E8205B9E76EE" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT037</logicalDatatype>
+<dataTypeSize>160 CHAR</dataTypeSize>
+<ownDataTypeParameters>160 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="ReleaseYear" id="A28EC8DF-DE6A-AF9E-CE96-6AE298FF0537">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 17:32:40 UTC</createdTime>
+<ownerDesignName>DbModel</ownerDesignName>
+<engineerTo>
+<item key="D824B43C-9247-5125-BACD-E8205B9E76EE" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT018</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Price" id="A6411286-A9BC-A70A-8807-B54F9F40E4C2">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 17:55:44 UTC</createdTime>
+<ownerDesignName>DbModel</ownerDesignName>
+<engineerTo>
+<item key="D824B43C-9247-5125-BACD-E8205B9E76EE" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT026</logicalDatatype>
+<dataTypePrecision>6</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,6,2</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="52C11B10-8570-EF7C-36C5-51A030CCF4A0" name="Book PK">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 17:32:01 UTC</createdTime>
+<ownerDesignName>DbModel</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="D824B43C-9247-5125-BACD-E8205B9E76EE" value="false"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>4581C241-153F-662F-897C-26B5D830A974</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

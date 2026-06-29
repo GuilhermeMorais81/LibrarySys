@@ -1,0 +1,49 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="9440EF57-6659-A2CD-8A88-20A0E8925FD5" name="BookInventory">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>1C1685CA-879D-E4DA-4431-9E00D6A6D1B8</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="BookInventoryId" id="6270127C-3084-1639-ABAC-07B472B1A2C8">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>B46F4A45-ACE8-579C-D95B-C9CF0FF21E77</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT057</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Quantity" id="0398E244-0156-980F-FA27-329F7F8BFB34">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>E0CEA260-18F1-603F-3B65-741C48A5E4B8</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT018</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="53C27D1A-7A8F-FDD9-465C-E032DA8256C5" name="BookInventory_PK">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>593EA546-A3CB-4516-FDF1-FE79781CA79E</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6270127C-3084-1639-ABAC-07B472B1A2C8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

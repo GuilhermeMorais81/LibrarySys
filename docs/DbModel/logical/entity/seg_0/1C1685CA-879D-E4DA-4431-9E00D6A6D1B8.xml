@@ -1,0 +1,73 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="1C1685CA-879D-E4DA-4431-9E00D6A6D1B8" name="BookInventory">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 18:01:22 UTC</createdTime>
+<ownerDesignName>DbModel</ownerDesignName>
+<engineerTo>
+<item key="D824B43C-9247-5125-BACD-E8205B9E76EE" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="BookId" id="2931B37E-5894-F0DE-5618-6F6A1FE0E17F">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 20:03:05 UTC</createdTime>
+<generatorID>14B8E0C8-577E-6959-36FC-78A335866B56</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<engineerTo>
+<item key="D824B43C-9247-5125-BACD-E8205B9E76EE" value="true"/>
+</engineerTo>
+<referedAttribute>4581C241-153F-662F-897C-26B5D830A974</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT057</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="BookInventoryId" id="B46F4A45-ACE8-579C-D95B-C9CF0FF21E77">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 18:01:33 UTC</createdTime>
+<ownerDesignName>DbModel</ownerDesignName>
+<engineerTo>
+<item key="D824B43C-9247-5125-BACD-E8205B9E76EE" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT057</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Quantity" id="E0CEA260-18F1-603F-3B65-741C48A5E4B8">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 18:02:17 UTC</createdTime>
+<ownerDesignName>DbModel</ownerDesignName>
+<engineerTo>
+<item key="D824B43C-9247-5125-BACD-E8205B9E76EE" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT018</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="593EA546-A3CB-4516-FDF1-FE79781CA79E" name="BookInventory PK">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 18:01:54 UTC</createdTime>
+<ownerDesignName>DbModel</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="D824B43C-9247-5125-BACD-E8205B9E76EE" value="false"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>B46F4A45-ACE8-579C-D95B-C9CF0FF21E77</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

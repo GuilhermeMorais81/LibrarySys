@@ -1,0 +1,83 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="D2FD0E5E-2924-4613-ABC9-D4D555E10FAC" name="User">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>721B8850-8DD1-DFC1-9442-D1859E437865</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="UserId" id="D2A79A85-A60E-CFAD-C59B-28101A84E7B6">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>CD55E97C-AEB0-5281-71B8-BDBC3B436CEF</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT057</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Name" id="CA17EE64-6B37-6179-7116-84430E55BA3D">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>D35EFB3C-D52E-6859-CF68-0841C8C27D3F</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT037</logicalDatatype>
+<dataTypeSize>160 CHAR</dataTypeSize>
+<ownDataTypeParameters>160 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="PasswordHash" id="534C940C-BBE0-4B02-02D0-BDFF9257AA68">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>C8CF8BDE-8CE2-2D2F-3348-9EE74ADC49DE</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>60 CHAR</dataTypeSize>
+<ownDataTypeParameters>60 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Email" id="876B557C-D533-AF2E-E116-90B71EA00FFD">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>CE010150-0318-06ED-863B-F84542F1EBD0</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>160</dataTypeSize>
+<ownDataTypeParameters>160,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="25BB9BE9-9470-E8F9-88EA-C007265A69E0" name="User_PK">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>82AF6238-283F-32E9-CA3C-EBB0E2AC2FE4</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D2A79A85-A60E-CFAD-C59B-28101A84E7B6"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="BBA2D34E-E6DF-4F7E-31A9-9A3AF5A47355" name="User__UN">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:41:52 UTC</createdTime>
+<ownerDesignName>DbModel</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="876B557C-D533-AF2E-E116-90B71EA00FFD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

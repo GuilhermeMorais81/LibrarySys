@@ -1,0 +1,107 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="4D4F8441-C66C-AAD3-094D-7D4750D12D0C" name="Book">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>2D5DB79A-3100-C52F-51CA-C673857E3A22</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Author_AuthorId" id="C617640E-0C76-CA73-817B-BE51D1F7C7D0">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>9BF76A48-4C7F-E1B6-0AE9-803B69CC033B</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT057</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="07873D74-D4CD-F100-9C7C-D92AC0E641D7" referredColumn="A5A078E9-4792-57AE-48BD-39A53FFE4BDB"/>
+</associations>
+</Column>
+<Column name="BookId" id="C3217AB5-558F-CA87-94D3-644857FFA614">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>4581C241-153F-662F-897C-26B5D830A974</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT057</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Title" id="0D81D0A9-7C42-69DD-E0F7-52CE17BAB382">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>BE4DA545-75F0-C9D1-085E-6A9B4704BBF1</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT037</logicalDatatype>
+<dataTypeSize>160 CHAR</dataTypeSize>
+<ownDataTypeParameters>160 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ReleaseYear" id="92DF7974-EE8A-6B0F-EE5C-255FE1187973">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>A28EC8DF-DE6A-AF9E-CE96-6AE298FF0537</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT018</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Price" id="D861665C-D5D1-3096-D9D3-CA9C32753E7E">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>A6411286-A9BC-A70A-8807-B54F9F40E4C2</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT026</logicalDatatype>
+<dataTypePrecision>6</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,6,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="6062F015-B306-04C6-B0FA-E0B0FB7495B8" name="Book_PK">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>52C11B10-8570-EF7C-36C5-51A030CCF4A0</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C3217AB5-558F-CA87-94D3-644857FFA614"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="9BDF0A34-E406-243E-BCCA-3EBE49246BDE" name="Book__IDX">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<ownerDesignName>DbModel</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<relationGeneratorID>52711058-551B-D3C7-3057-C83AF82E0FA3</relationGeneratorID>
+</ind_PK_UK>
+<ind_PK_UK id="073FEFEB-B1AF-D9F0-B249-726076866DF6" name="Book_Author_FK">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 19:36:05 UTC</createdTime>
+<generatorID>40A8B16F-83D3-6866-5735-67B3C3AC0691</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C617640E-0C76-CA73-817B-BE51D1F7C7D0"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
