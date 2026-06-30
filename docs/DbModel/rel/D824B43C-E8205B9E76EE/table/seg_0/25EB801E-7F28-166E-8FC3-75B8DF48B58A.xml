@@ -8,7 +8,7 @@
 <existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
 <parsed>true</parsed>
 <columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
-<Column name="User_UserId" id="83483998-95EF-4B0A-4E04-F3F6A740CE65">
+<Column name="UserId" id="83483998-95EF-4B0A-4E04-F3F6A740CE65">
 <createdBy>guiri</createdBy>
 <createdTime>2026-06-29 19:36:05 UTC</createdTime>
 <generatorID>24F5CC74-BF55-60D1-3FF1-E58114D682DA</generatorID>

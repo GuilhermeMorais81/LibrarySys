@@ -31,6 +31,21 @@
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
+<Column name="BookId" id="39451C34-63F4-5577-8DB4-D9DBFF69F3D9">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 20:03:27 UTC</createdTime>
+<generatorID>2931B37E-5894-F0DE-5618-6F6A1FE0E17F</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT057</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="8A172A52-64F8-71D7-BE34-0BBA8E2F6D41" referredColumn="C3217AB5-558F-CA87-94D3-644857FFA614"/>
+</associations>
+</Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
 <ind_PK_UK id="53C27D1A-7A8F-FDD9-465C-E032DA8256C5" name="BookInventory_PK">
@@ -43,6 +58,17 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="6270127C-3084-1639-ABAC-07B472B1A2C8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="CAE8C1A2-9077-E3C6-BE93-AE72ED1D5E6E" name="BookInventory_Book_FK">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 20:03:27 UTC</createdTime>
+<generatorID>14B8E0C8-577E-6959-36FC-78A335866B56</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="39451C34-63F4-5577-8DB4-D9DBFF69F3D9"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

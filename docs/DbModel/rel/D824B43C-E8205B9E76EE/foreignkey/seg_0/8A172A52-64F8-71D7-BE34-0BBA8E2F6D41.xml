@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="8A172A52-64F8-71D7-BE34-0BBA8E2F6D41" containerWithKeyObject="9440EF57-6659-A2CD-8A88-20A0E8925FD5" localFKIndex="CAE8C1A2-9077-E3C6-BE93-AE72ED1D5E6E" name="BookInventory_Book_FK">
+<createdBy>guiri</createdBy>
+<createdTime>2026-06-29 20:03:27 UTC</createdTime>
+<generatorID>14B8E0C8-577E-6959-36FC-78A335866B56</generatorID>
+<ownerDesignName>DbModel</ownerDesignName>
+<referredTableLongName>Book</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>4D4F8441-C66C-AAD3-094D-7D4750D12D0C</referredTableID>
+<keyObject>6062F015-B306-04C6-B0FA-E0B0FB7495B8</keyObject>
+<referredKeyID>6062F015-B306-04C6-B0FA-E0B0FB7495B8</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>BookId</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

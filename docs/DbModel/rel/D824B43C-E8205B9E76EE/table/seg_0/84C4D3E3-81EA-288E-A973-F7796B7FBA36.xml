@@ -8,7 +8,7 @@
 <existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
 <parsed>true</parsed>
 <columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
-<Column name="Order_OrderId" id="A773E174-76E3-F19B-9417-F7D4CD886021">
+<Column name="OrderId" id="A773E174-76E3-F19B-9417-F7D4CD886021">
 <createdBy>guiri</createdBy>
 <createdTime>2026-06-29 19:36:05 UTC</createdTime>
 <generatorID>21C9D443-C02A-FD6C-99B3-4B44F690105B</generatorID>
@@ -23,7 +23,7 @@
 <colAssociation fkAssociation="881C61E8-7A94-9749-0A33-5AD534735818" referredColumn="9041A647-2B44-2D3B-10D1-51A77871F638"/>
 </associations>
 </Column>
-<Column name="Book_BookId" id="2F35DD4D-612E-EA3F-D7A0-BE30BC5A0C34">
+<Column name="BookId" id="2F35DD4D-612E-EA3F-D7A0-BE30BC5A0C34">
 <createdBy>guiri</createdBy>
 <createdTime>2026-06-29 19:36:05 UTC</createdTime>
 <generatorID>837FD7CD-607E-7FB6-D59F-C0321B39AA2E</generatorID>

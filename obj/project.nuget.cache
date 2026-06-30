@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "pna1PyYVi58=",
+  "dgSpecHash": "6JlRW+jzHY8=",
   "success": true,
   "projectFilePath": "C:\\Users\\guiri\\Documentos\\Software\\Dotnet\\practice\\LibrarySys\\LibrarySys.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\guiri\\.nuget\\packages\\bcrypt.net-next\\4.2.0\\bcrypt.net-next.4.2.0.nupkg.sha512",
     "C:\\Users\\guiri\\.nuget\\packages\\dapper\\2.1.79\\dapper.2.1.79.nupkg.sha512",
     "C:\\Users\\guiri\\.nuget\\packages\\dapper.contrib\\2.0.78\\dapper.contrib.2.0.78.nupkg.sha512",
     "C:\\Users\\guiri\\.nuget\\packages\\microsoft.bcl.cryptography\\9.0.13\\microsoft.bcl.cryptography.9.0.13.nupkg.sha512",
