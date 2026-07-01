@@ -1,0 +1,38 @@
+using Dapper;
+using LibrarySys.Models;
+using Microsoft.Data.SqlClient;
+using Microsoft.IdentityModel.Tokens.Experimental;
+
+namespace LibrarySys.Repositories;
+
+public class BookRepository : Repository<Book>
+{
+    private readonly SqlConnection _connection;
+    public BookRepository() => 
+        _connection = ConnectionFactory.GetConnection()!;
+    
+    public void CreateWithNewAuthor(Book book, Author author, short quantity)
+    {
+        var authorRepo = new Repository<Author>();
+        var inventoryRepo = new Repository<BookInventory>();
+        var bookInventory = new BookInventory(Guid.NewGuid(), book.Id, quantity);
+        authorRepo.Create(author);
+        Create(book);
+        inventoryRepo.Create(bookInventory);
+    } 
+
+    public void Create(Book book, short quantity)
+    {
+        var inventoryRepo = new Repository<BookInventory>();
+        var bookInventory = new BookInventory(Guid.NewGuid(), book.Id, quantity);
+        Create(book);
+        inventoryRepo.Create(bookInventory);
+    }
+
+    public new void Delete(Book book)
+    {
+        string sql = "DELETE FROM [BookInventory] WHERE [BookId] = @Id";
+        _connection.Execute(sql, new { Id = book.Id});
+        Delete(book);
+    }
+}
