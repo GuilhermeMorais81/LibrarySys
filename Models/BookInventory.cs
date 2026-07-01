@@ -10,7 +10,7 @@ public class BookInventory : Base
 
     public BookInventory() {}
 
-    public BookInventory(Guid bookId, short? quantity)
+    public BookInventory(Guid id, Guid bookId, short? quantity) : base(id)
     {
         BookId = bookId;
         Quantity = quantity;

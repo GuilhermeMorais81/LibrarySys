@@ -18,4 +18,12 @@ public class Order : Base
         TotalValue = totalValue;
         Items = items;
     }
+
+    public void SetTotalValue()
+    {
+        foreach(var item in Items)
+        {
+            TotalValue += item.getItemValue();
+        }
+    }
 }
