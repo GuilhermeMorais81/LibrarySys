@@ -483,3 +483,6 @@ $RECYCLE.BIN/
 
 #database-configurations
 appsettings.Development.json
+
+#obj directory
+[Oo]bj/
