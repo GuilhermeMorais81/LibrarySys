@@ -1,0 +1,22 @@
+using Dapper.Contrib.Extensions;
+
+namespace LibrarySys.Models;
+
+[Table("[Book]")]
+public class Book : Base
+{
+    public Guid AuthorId { get; set; }
+    public string? Title { get; set; }
+    public short? ReleaseYear { get; set; }
+    public decimal? Price { get; set; }
+
+    public Book() {}
+
+    public Book(Guid authorId, Guid id, string? title, short? releaseYear, decimal? price) : base(id)
+    {
+        AuthorId = authorId;
+        Title = title;
+        ReleaseYear = releaseYear;
+        Price = price;
+    }
+}
