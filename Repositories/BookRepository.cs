@@ -1,4 +1,5 @@
 using Dapper;
+using LibrarySys.Dtos;
 using LibrarySys.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.IdentityModel.Tokens.Experimental;
@@ -29,10 +30,22 @@ public class BookRepository : Repository<Book>
         inventoryRepo.Create(bookInventory);
     }
 
-    public new void Delete(Book book)
+    public void DeleteWithBookInventory(Book book)
     {
         string sql = "DELETE FROM [BookInventory] WHERE [BookId] = @Id";
         _connection.Execute(sql, new { Id = book.BookId});
         Delete(book);
+    }
+
+    public ReadByBookAuthorDTO ReadByTitleAndAuthor(string title, string authorName)
+    {
+        string sql = @"
+            SELECT 
+                * 
+            FROM 
+                [vw_books_author_inventory] 
+            WHERE [Title] = @Title AND [AuthorName] = @Name
+        ";
+        return _connection.QueryFirstOrDefault<ReadByBookAuthorDTO>(sql, new { @Title = title, @Name = authorName })!;
     }
 }
