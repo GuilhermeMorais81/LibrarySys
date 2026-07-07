@@ -1,4 +1,4 @@
-
+/* 
 CREATE TABLE [Author] 
     (
      [AuthorId] UNIQUEIDENTIFIER NOT NULL , 
@@ -24,7 +24,7 @@ CREATE TABLE [Book]
 GO 
 
 ALTER TABLE [Book]
-ADD CONSTRAINT [UQ_AUTHOR_BOOK] UNIQUE([AuthorId], [BookId])
+ADD CONSTRAINT [UQ_AUTHOR_BOOK] UNIQUE([AuthorId], [Title])
 
 
 CREATE NONCLUSTERED INDEX [Book__IDX] ON [Book] 
@@ -179,4 +179,19 @@ ALTER TABLE [Order]
 ADD CONSTRAINT [CK_TOTAL_VALUE] CHECK([TotalValue] >= 0)
 
 ALTER TABLE [OrderItem]
-ADD CONSTRAINT [CK_QUANTITY_ORDER_ITEM] CHECK([Quantity] >= 0)
+ADD CONSTRAINT [CK_QUANTITY_ORDER_ITEM] CHECK([Quantity] >= 0) 
+
+ALTER TABLE [Author]
+ADD CONSTRAINT [UQ_MagnumOpus] UNIQUE([MagnumOpus])
+
+CREATE OR ALTER PROCEDURE [PROC_IncreaseBookQuantity] 
+    @Increase SMALLINT, @BookId UNIQUEIDENTIFIER
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE [BookInventory]
+    SET [Quantity] = [Quantity] + @Increase
+    WHERE [BookId] = @BookId
+END;
+GO
+*/
