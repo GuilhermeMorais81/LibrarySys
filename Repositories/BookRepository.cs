@@ -1,3 +1,4 @@
+using System.Data;
 using Dapper;
 using LibrarySys.Dtos;
 using LibrarySys.Models;
@@ -12,16 +13,7 @@ public class BookRepository : Repository<Book>
     public BookRepository() => 
         _connection = ConnectionFactory.GetConnection()!;
     
-    public void CreateWithNewAuthor(Book book, Author author, short quantity)
-    {
-        var authorRepo = new Repository<Author>();
-        var inventoryRepo = new Repository<BookInventory>();
-        var bookInventory = new BookInventory(Guid.NewGuid(), book.BookId, quantity);
-        authorRepo.Create(author);
-        Create(book);
-        inventoryRepo.Create(bookInventory);
-    } 
-
+    
     public void Create(Book book, short quantity)
     {
         var inventoryRepo = new Repository<BookInventory>();
@@ -39,13 +31,26 @@ public class BookRepository : Repository<Book>
 
     public ReadByBookAuthorDTO ReadByTitleAndAuthor(string title, string authorName)
     {
-        string sql = @"
-            SELECT 
-                * 
-            FROM 
-                [vw_books_author_inventory] 
-            WHERE [Title] = @Title AND [AuthorName] = @Name
-        ";
+        string sql = @"SELECT * FROM [vw_books_author_inventory] WHERE 
+                    [Title] = @Title AND [AuthorName] = @Name";
         return _connection.QueryFirstOrDefault<ReadByBookAuthorDTO>(sql, new { @Title = title, @Name = authorName })!;
+    }
+
+    public IEnumerable<string> GetAuthorBooksTitle(Guid authorId)
+    {
+        string sql = "SELECT [Title] FROM [Book] Where [AuthorId] = @Id";
+        return _connection.Query<string>(sql, new { @Id = authorId});
+    }
+
+    public void UpdateBookQuantity(Guid bookId, short increase)
+    {
+        var proc = "[PROC_IncreaseBookQuantity]";
+        var pars = new { Increase = increase, BookId = bookId };
+        _connection.Execute
+        (
+            proc,
+            pars,
+            commandType: CommandType.StoredProcedure
+        );
     }
 }

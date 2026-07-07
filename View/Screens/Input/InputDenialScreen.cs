@@ -8,7 +8,6 @@ public class InputDenialScreen : IScreen
     {
         Console.Clear();
         UIFormatter.PrintWithColor($"{text}\n{UIFormatter.LINE}\n", ConsoleColor.Red);
-        UIFormatter.PrintWithColor("Press any key to continue: ", ConsoleColor.Gray);
-        Console.ReadKey();
+        UIUtilities.Pause();
     }
 }
