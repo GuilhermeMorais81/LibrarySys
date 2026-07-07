@@ -26,7 +26,6 @@ public class OrderItem
 
     public decimal? GetItemValue()
     {
-        var a = Book!.Price * Quantity;
         return Book!.Price * Quantity;
     }
 }

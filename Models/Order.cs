@@ -19,6 +19,7 @@ public class Order
         OrderId = id;
         UserId = userId;
         Items = items;
+        SetTotalValue();
     }
 
     public void SetTotalValue()
