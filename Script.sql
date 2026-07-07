@@ -3,7 +3,8 @@ CREATE TABLE [Author]
     (
      [AuthorId] UNIQUEIDENTIFIER NOT NULL , 
      [Name] NVARCHAR (160) NOT NULL , 
-     [Country] NVARCHAR (160) NOT NULL 
+     [Country] NVARCHAR (160) NOT NULL,
+     [MagnumOpus] NVARCHAR (160) NOT NULL
     )
 GO
 

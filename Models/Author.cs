@@ -1,3 +1,4 @@
+using System.Reflection;
 using Dapper.Contrib.Extensions;
 
 namespace LibrarySys.Models;
@@ -10,23 +11,20 @@ public class Author
     public string? Name { get; set; }
     public string? Country { get; set; }
 
-    [Write(false)]
-    public List<Book> Books { get; set; } = new List<Book>();
+    public string? MagnumOpus { get; set; }
 
     public Author() {}
 
-    public Author(Guid id, string name, string country, List<Book> books)
+    public Author(Guid id, string name, string country, string magnumOpus)
     {
         AuthorId = id;
         Name = name;
         Country = country;
-        Books = books;
+        MagnumOpus = magnumOpus;
     }
 
-    public Author(Guid id, string name, string country)
+    public override string ToString()
     {
-        AuthorId = id;
-        Name = name;
-        Country = country;
+        return $"{Name} | Author from {MagnumOpus} | Country: {Country}";
     }
 }
