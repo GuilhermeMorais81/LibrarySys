@@ -1,5 +1,6 @@
 using Dapper.Contrib.Extensions;
 using LibrarySys.Dtos;
+using LibrarySys.Repositories;
 
 namespace LibrarySys.Models;
 
@@ -22,15 +23,6 @@ public class Book
         Title = title;
         ReleaseYear = releaseYear;
         Price = price;
-    }
-
-    public Book(ReadByBookAuthorDTO readByBookAuthorDTO)
-    {
-        AuthorId = readByBookAuthorDTO.AuthorId;
-        BookId = readByBookAuthorDTO.BookId;
-        Title = readByBookAuthorDTO.Title;
-        ReleaseYear = readByBookAuthorDTO.ReleaseYear;
-        Price = readByBookAuthorDTO.Price;
     }
 
     public void UpdateFields(string? newTitle, short? newReleaseYear, decimal? newPrice)

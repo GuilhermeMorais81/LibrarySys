@@ -11,13 +11,30 @@ namespace LibrarySys.Controller.Services;
 
 public class UserServices
 {
-    private static User? User;
+    private static User? _User;
+    private static bool _ContinueApp = true;
+    
+    private static string[] _Options;
+
+    static UserServices()
+    {
+        _Options = [
+            "Add Books", 
+            "Search for a book", 
+            "Update a book", 
+            "Increase book Quantity", 
+            "Delete a book", 
+            "Add author", 
+            "Exit"
+        ];
+    }
 
     public static void IndentifyUser()
     {
         IndentificationScreen.Load(null);
         byte selected = UniversalInputHandler.ReceiveNumber
         (
+            "Select 1 to Sign in if you already have an account or 0 to sign up if you do not have one",
             "This option does not exist. try again",
             1,
             2
@@ -37,7 +54,7 @@ public class UserServices
             16,
             160
         );
-        User = new User
+        _User = new User
         (
             Guid.NewGuid(),
             name,
@@ -48,7 +65,7 @@ public class UserServices
         try
         {
             var userRepo = new Repository<User>();
-            userRepo.Create(User);
+            userRepo.Create(_User);
             SucessMessage.Load("Your account was successfully registered");
         }
         catch(Exception e)
@@ -66,8 +83,10 @@ public class UserServices
             var foundUser = userRepo.ReadByEmail(email) ?? throw new NullReferenceException("Null user Received");
             if (UserValidators.VerifyPassword(foundUser.PasswordHash!))
             {
-                User = foundUser;
-                SucessMessage.Load($"Welcome {User.Name}");
+                _User = foundUser;
+                SucessMessage.Load($"Welcome {_User!.Name}");
+                if((bool)_User.IsAdmin!) SelectAdminServices();
+                else SelectUserServices();
             }
             else InputDenialScreen.Load("Attempts Exceed...");
         }
@@ -75,5 +94,52 @@ public class UserServices
         {
             ErrorHandler.ShowError(e);
         }
+    }
+
+    public static void EndApp()
+        =>_ContinueApp = false;
+    
+
+    public static void SelectAdminServices()
+    {
+        while(_ContinueApp)
+        {
+            byte option = UniversalInputHandler.ReceiveNumber(
+                UIFormatter.GenerateMenuText(_Options) + 
+                "\nSelect one of the options above",
+                "Incorrect option. Try again",
+                1, 
+                (byte)_Options.Length
+            );
+            switch(option)
+            {
+                case 1: 
+                    BookServices.Create();
+                break;
+                case 2:
+                    BookServices.Read();
+                break;
+                case 3:
+                    BookServices.Update();
+                break;
+                case 4:
+                    BookServices.IncreaseQuantity();
+                break;
+                case 5:
+                    BookServices.Delete();
+                break;
+                case 6:
+                    AuthorServices.Create();
+                break;
+                case 7:
+                    EndApp();
+                break;
+            }
+        }
+    }
+
+    public static void SelectUserServices()
+    {
+        
     }
 }

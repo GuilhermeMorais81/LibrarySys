@@ -11,7 +11,7 @@ public class UniversalInputHandler
         {
             AskInputScreen.Load(message);
             string input = Console.ReadLine()!;
-            if(UniversalValidators.IsValidString(input, minLen, maxLen)) return input;
+            if(UniversalValidators.IsValidString(input, minLen, maxLen)) return input.Trim();
             else InputDenialScreen.Load(denialMessage);
         }
     }

@@ -19,8 +19,12 @@ public class UIFormatter()
     {
         int i = 1;
         var sb = new StringBuilder();
+        sb.Append(LINE + "\n");
         foreach(string item in options)
+        {
             sb.Append($"{i} - {item}\n");
+            i++;
+        }
         return sb.ToString();
     }
 
@@ -28,7 +32,11 @@ public class UIFormatter()
     {
         var sb = new StringBuilder();
         var i = 1;
-        foreach(var author in authors) sb.Append($"{i} - {author.ToString()} \n");
+        foreach(var author in authors)
+        {
+            sb.Append($"{i} - {author.ToString()} \n");
+            i++;
+        }
         return sb.ToString();
     }
 
@@ -40,6 +48,19 @@ public class UIFormatter()
         sb.Append($"- Released in: {book.ReleaseYear}\n");
         sb.Append($"- On sale for {book.Price}\n");
         sb.Append($"- Avaiable copies: {book.Quantity}");
+        return sb.ToString();
+    }
+
+    public static string GenerateOrderSummaryText(Order order)
+    {
+        var sb = new StringBuilder();
+        var i = 1;
+        foreach(var item in order.Items)
+        {
+            sb.Append($"{i} - {item.ToString()} \n");
+            i++;
+        }
+        sb.Append("=> Order total price: " + order.TotalValue);
         return sb.ToString();
     }
 

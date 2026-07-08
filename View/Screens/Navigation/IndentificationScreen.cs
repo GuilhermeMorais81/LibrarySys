@@ -8,7 +8,6 @@ public class IndentificationScreen : IScreen
     {
         Console.Clear();
         Console.WriteLine($"Welcome:\n{UIFormatter.LINE}");
-        Console.WriteLine("Select one of the options below");
-        Console.WriteLine("1 - Sign in\t2 - Sign up");
+        Console.WriteLine(text);
     }
 }

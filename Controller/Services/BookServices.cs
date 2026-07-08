@@ -102,7 +102,7 @@ public class BookServices
             if(BookAuthorDTO == null) InputDenialScreen.Load("Book not found");
             else
             {
-                var book = new Book(BookAuthorDTO);
+                var book = BookAuthorDTO.ToEntity();
                 var newTitle = BookInputHandler.ReceiveUpdatedTitle();
                 var newReleaseYear = BookInputHandler.ReceiveUpdatedReleaseYear();
                 var newPrice = BookInputHandler.ReceiveUpdatedPrice();
@@ -149,7 +149,7 @@ public class BookServices
                 var increase = 
                 UniversalInputHandler.ReceiveNumber
                 (
-                    $"{UIFormatter.GenerateBookSummaryText(book)}\nEnter the increase of copies", 
+                    $"{UIFormatter.GenerateBookSummaryText(book)}\n\nEnter the increase of copies", 
                     "This number can not be used. Try again", 
                     1, 
                     10000

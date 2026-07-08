@@ -1,3 +1,5 @@
+using LibrarySys.Models;
+
 namespace LibrarySys.Dtos;
 
 public class ReadByBookAuthorDTO
@@ -9,4 +11,16 @@ public class ReadByBookAuthorDTO
     public short ReleaseYear { get; set; }
     public decimal Price { get; set; }
     public short Quantity { get; set; }
+
+    public Book ToEntity()
+    {
+        return new Book
+        (
+            AuthorId,
+            BookId,
+            Title,
+            ReleaseYear,
+            Price
+        );
+    }
 }

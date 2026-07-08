@@ -12,7 +12,6 @@ public class UniversalValidators
     {
         if (string.IsNullOrWhiteSpace(input)) return false;
         if (!decimal.TryParse(input, out decimal number)) return false;
-        Console.WriteLine(number + "\n" + input);
         return number >= min && number <= max;
     }
 
