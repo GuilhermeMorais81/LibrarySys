@@ -42,10 +42,10 @@ public class BookRepository : Repository<Book>
         return _connection.Query<string>(sql, new { @Id = authorId});
     }
 
-    public void UpdateBookQuantity(Guid bookId, short increase)
+    public void UpdateBookQuantity(Guid bookId, short value)
     {
-        var proc = "[PROC_IncreaseBookQuantity]";
-        var pars = new { Increase = increase, BookId = bookId };
+        var proc = "[PROC_ChangeBookQuantity]";
+        var pars = new { Value = value, BookId = bookId };
         _connection.Execute
         (
             proc,
