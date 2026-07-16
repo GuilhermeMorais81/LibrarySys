@@ -28,4 +28,9 @@ public class OrderItem
     {
         return Book!.Price * Quantity;
     }
+
+    public override string ToString()
+    {
+        return $"{Book!.Title} | Price: ${Book.Price} | Quantity: {Quantity}";
+    }
 }
