@@ -53,6 +53,7 @@ public class UIFormatter()
 
     public static string GenerateOrderSummaryText(Order order)
     {
+        if(order.IsEmpty()) throw new InvalidOperationException("You did not add any books to your order");
         var sb = new StringBuilder();
         var i = 1;
         foreach(var item in order.Items)
