@@ -185,7 +185,7 @@ ADD CONSTRAINT [CK_QUANTITY_ORDER_ITEM] CHECK([Quantity] >= 0)
 ALTER TABLE [Author]
 ADD CONSTRAINT [UQ_MagnumOpus] UNIQUE([MagnumOpus])
 
-CREATE OR ALTER PROCEDURE [PROC_IncreaseBookQuantity] 
+CREATE OR ALTER PROCEDURE [PROC_ChangeBookQuantity] 
     @Increase SMALLINT, @BookId UNIQUEIDENTIFIER
 AS
 BEGIN
@@ -195,4 +195,33 @@ BEGIN
     WHERE [BookId] = @BookId
 END;
 GO
+
+CREATE OR ALTER VIEW [VW_ORDER_SHORT] AS
+SELECT 
+    [User].[Name] AS [UserName],
+    [User].[Email] AS [UserMail],
+    [Order].[TotalValue] AS [OrderTotalVl],
+    COUNT([OrderItem].[OrderItemId]) AS [NumItems]
+FROM
+    [Order]
+    INNER JOIN [User] ON [Order].[UserId] = [User].[UserId]
+    INNER JOIN [OrderItem] ON [Order].[OrderId] = [OrderItem].[OrderId]
+GROUP BY 
+    [User].[Name],
+    [User].[Email],
+    [Order].[TotalValue]
+
+CREATE OR ALTER VIEW [VW_ORDER_VERBOSE] AS
+SELECT
+    [Order].[OrderId],
+    [User].[Name] AS [UserName],
+    [User].[Email] AS [UserMail],
+    [Order].[TotalValue] AS [OrderTotalVl],
+    [Book].[Title] AS [Book],
+    [OrderItem].[Quantity]
+FROM
+    [Order]
+    INNER JOIN [User] ON [Order].[UserId] = [User].[UserId]
+    INNER JOIN [OrderItem] ON [Order].[OrderId] = [OrderItem].[OrderId]
+    INNER JOIN [Book] ON [OrderItem].[BookId] = [Book].[BookId]
 */
