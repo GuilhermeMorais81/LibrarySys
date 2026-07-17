@@ -1,10 +1,6 @@
-using System.ComponentModel;
 using LibrarySys.View;
-using System.IO;
 using System.Text.Json;
 using Microsoft.Data.SqlClient;
-using Microsoft.Extensions.Configuration;
-using System.Reflection.Metadata;
 
 namespace LibrarySys.Repositories;
 public class ConnectionFactory
