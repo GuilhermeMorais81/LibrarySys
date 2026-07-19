@@ -18,39 +18,46 @@ Um sistema de biblioteca, capaz de diversas funcionalidades. Na parte de adminis
 
 ## Banco de Dados - Setup
 
-Para esse projeto, foi utilizado o Microsoft SQL Server como DBMS. O arquivo `Script.sql` segue inclusive a sintaxe Microsoft Server, e contém elementos essenciais como tabelas, constraints, stored procedures etc... Além de views.
+Para esse projeto, foi utilizado o Microsoft SQL Server como DBMS. O arquivo `Script.sql` segue inclusive a sintaxe SQL Server, e contém elementos essenciais como tabelas, constraints, stored procedures etc... Além de views.
 Caso você deseje utilizar o sistema e fazer o setup do banco de dados, siga essas etapas:
 
-- 1. Você deve ter o SQL Server instalado e o [utilitário SqlPackage](https://learn.microsoft.com/en-us/sql/tools/sqlpackage/sqlpackage-download) disponível.
-- 2. Execute o seguinte comando:
+- 1. Você deve ter o SQL Server 2025 instalado e o [utilitário SqlPackage](https://learn.microsoft.com/en-us/sql/tools/sqlpackage/sqlpackage-download) disponível (Lembre-se de ter instalado o .NET runtime 10.0.10, porque versões mais antigas podem gerar erros ao fazer a importação do banco de dados), além de já possuir uma conexão ativa com o localhost.
+- 2. Execute o seguinte comando (é necessario preencher seu nome de usuario em <NOME> e sua senha em <SENHA>):
 >```bash
->   sqlpackage /a:import /sf:./LIBRARY.bacpac /tsn:localhost /tdn:LIBRARY
+>   sqlpackage /a:import /sf:./database.bacpac /tsn:127.0.0.1 /tdn:LIBRARY /TargetTrustServerCertificate:True /tu:<NOME> "/tp:<SENHA>"
 >```
-- 3. Será necessario adicionar uma connection string do banco de dados. Para isso, adicione uma connection string para o banco de dados recém importado da etapa anterior, e adicione no atributo `"SqlDatabase"`. Preenchendo com suas credenciais de acesso, ele deve permanecer dessa forma:
+- 3. Crie um arquivo no diretorio raiz do projeto chamado `appsettings.Development.json` e cole esse codigo:
 >```json
->   {
->        "ConnectionStrings": {
->            "SqlDatabase": "Server=localhost,1433;Database=LIBRARY;User Id=<USERNAME>;Password=<SENHA>;Encrypt=True;TrustServerCertificate=True;"
->        }
+>{
+>    "ConnectionStrings": {
+>        "SqlDatabase": "Server=localhost,1433;Database=LIBRARY;User Id=<NOME>;Password=<SENHA>;Encrypt=True;TrustServerCertificate=True;"
+>    },
+>    "SystemAcess": {
+>        "AdminPassword": "mxM4VPgVOdevdIxT",
+>        "JonhSmithPasswd": "oXZlV3PeQ6y99TS4"
 >    }
+>}
 >```
+Em seguida, preencha seu nome de usuario em <NOME> e sua senha em <SENHA> na connection string presente no atributo "SqlDatabase"
 
 ## Para utilizar
 
-- 1: Clonar o repositorio
+- 1: Possuir o .NET 10.0 instalado
+
+- 2: Clonar o repositorio
 >    ```Bash
 >    git clone https://github.com/GuilhermeMorais81/LibrarySys.git
 >    ```
-- 2: Fazer o build do projeto
+- 3: Fazer o build do projeto
 >    ```Bash
 >    dotnet build
 >    ```
-- 3: Siga os passos desse texto contidos no topico "Banco de Dados - Setup", linha 20.
+- 4: Siga os passos desse texto contidos no topico "Banco de Dados - Setup", linha 20.
 
 - Antes de executar:
 Para acessar a interface de usuario, é possivel cadastre um novo usuario comum, no entanto, não é possivel criar uma conta admin por meio da inteface. Para isso, você pode acessar as informações de uma conta admin no arquivo `appsettings.json` e se registrar com elas, de forma que será possivel acessar a interface de admin.
 
-- 4: Iniciar a execução
+- 5: Iniciar a execução
 >    ```Bash
 >    dotnet run
 >    ```
