@@ -22,7 +22,7 @@ Para esse projeto, foi utilizado o Microsoft SQL Server como DBMS. O arquivo `Sc
 Caso você deseje utilizar o sistema e fazer o setup do banco de dados, siga essas etapas:
 
 - 1. Você deve ter o SQL Server 2025 instalado e o [utilitário SqlPackage](https://learn.microsoft.com/en-us/sql/tools/sqlpackage/sqlpackage-download) disponível (Lembre-se de ter instalado o .NET runtime 10.0.10, porque versões mais antigas podem gerar erros ao fazer a importação do banco de dados), além de já possuir uma conexão ativa com o localhost.
-- 2. Execute o seguinte comando (é necessario preencher seu nome de usuario em <NOME> e sua senha em <SENHA>):
+- 2. Execute o seguinte comando (é necessario preencher seu nome de usuario e sua senha):
 >```bash
 >   sqlpackage /a:import /sf:./database.bacpac /tsn:127.0.0.1 /tdn:LIBRARY /TargetTrustServerCertificate:True /tu:<NOME> "/tp:<SENHA>"
 >```
@@ -38,11 +38,11 @@ Caso você deseje utilizar o sistema e fazer o setup do banco de dados, siga ess
 >    }
 >}
 >```
-Em seguida, preencha seu nome de usuario em <NOME> e sua senha em <SENHA> na connection string presente no atributo "SqlDatabase"
+Em seguida, preencha seu nome de usuario e sua senha na connection string presente no atributo "SqlDatabase"
 
 ## Para utilizar
 
-- 1: Possuir o .NET 10.0 instalado
+- 1: Possuir o .NET 10.0 instalado (Disponivel em https://dotnet.microsoft.com/pt-br/download)
 
 - 2: Clonar o repositorio
 >    ```Bash
@@ -62,7 +62,37 @@ Para acessar a interface de usuario, é possivel cadastre um novo usuario comum,
 >    dotnet run
 >    ```
 
+## Como usar a interface
 
+O usuario interage com o programa por meio do console.
+>1 - Add Books<br>
+>2 - Search for a book<br>
+>3 - Update a book<br>
+>4 - Increase book Quantity<br>
+>5 - Delete a book<br>
+>6 - Add author<br>
+>7 - Exit 
+- No menu acima, por exemplo, o usuario deve digitar o numero correspondente a opção e clicar ENTER. É Importante ressaltar que ao digitar o input, o usuario precisa selecionar ENTER para envia-lo.
+
+## Como usar a interface - Adicionando um livro
+
+No exemplo a seguir, o usuario adiciona um livro ao sistema:
+
+- Adicionando um autor
+>Enter the author's name: immanuel kant<br>
+>Enter the birth country of the author: Germany<br>
+>Enter the magnum opus of this author (most famous work): Critique of Pure Reason<br>
+>immanuel kant was successfully registered.
+
+- Adicionando um livro:
+>Enter the name of the book: Critique of Pure Reason<br>
+>Enter the name of the author (The author should be already registered on the system): immanuel kant<br>
+>1 - immanuel kant | Author from Critique of Pure Reason | Country: Germany<br>                                                                                   
+>Select one author by its index on the list: 1<br>
+>Enter the Release Year: 1781<br>
+>Enter the price of the book: 15<br>
+>Enter the quantity of books: 200<br>
+>Critique of Pure Reason was Sucessfully added.
 
 ## Contribuição
 
