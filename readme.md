@@ -16,29 +16,10 @@ Um sistema de biblioteca, capaz de diversas funcionalidades. Na parte de adminis
 - `.NET 10`
 - `C# 14`
 
-## Banco de Dados - Setup
+## Banco de Dados
 
 Para esse projeto, foi utilizado o Microsoft SQL Server como DBMS. O arquivo `Script.sql` segue inclusive a sintaxe SQL Server, e contém elementos essenciais como tabelas, constraints, stored procedures etc... Além de views.
-Caso você deseje utilizar o sistema e fazer o setup do banco de dados, siga essas etapas:
-
-- 1. Você deve ter o SQL Server 2025 instalado e o [utilitário SqlPackage](https://learn.microsoft.com/en-us/sql/tools/sqlpackage/sqlpackage-download) disponível (Lembre-se de ter instalado o .NET runtime 10.0.10, porque versões mais antigas podem gerar erros ao fazer a importação do banco de dados), além de já possuir uma conexão ativa com o localhost.
-- 2. Execute o seguinte comando (é necessario preencher seu nome de usuario e sua senha):
->```bash
->   sqlpackage /a:import /sf:./database.bacpac /tsn:127.0.0.1 /tdn:LIBRARY /TargetTrustServerCertificate:True /tu:<NOME> "/tp:<SENHA>"
->```
-- 3. Crie um arquivo no diretorio raiz do projeto chamado `appsettings.Development.json` e cole esse codigo:
->```json
->{
->    "ConnectionStrings": {
->        "SqlDatabase": "Server=localhost,1433;Database=LIBRARY;User Id=<NOME>;Password=<SENHA>;Encrypt=True;TrustServerCertificate=True;"
->    },
->    "SystemAcess": {
->        "AdminPassword": "mxM4VPgVOdevdIxT",
->        "JonhSmithPasswd": "oXZlV3PeQ6y99TS4"
->    }
->}
->```
-Em seguida, preencha seu nome de usuario e sua senha na connection string presente no atributo "SqlDatabase"
+O repositorio inclui um arquivo .bacpa, que basta importa-lo para começar a utilizar o banco de dados da aplicação. Para facilitar o teste do sistema, ele também já possui registros populados. Sinta-se à vontade para usa-los.
 
 ## Para utilizar
 
@@ -52,12 +33,29 @@ Em seguida, preencha seu nome de usuario e sua senha na connection string presen
 >    ```Bash
 >    dotnet build
 >    ```
-- 4: Siga os passos desse texto contidos no topico "Banco de Dados - Setup", linha 20.
+- 4. Você deve ter o SQL Server 2025 instalado e o [utilitário SqlPackage](https://learn.microsoft.com/en-us/sql/tools/sqlpackage/sqlpackage-download) disponível (Lembre-se de ter instalado o .NET runtime 10.0.10, porque versões mais antigas podem gerar erros ao fazer a importação do banco de dados), além de já possuir uma conexão ativa com o localhost.
+- 5. Execute o seguinte comando no diretorio raiz do projeto (é necessario preencher seu nome de usuario e sua senha):
+>```bash
+>   sqlpackage /a:import /sf:./database.bacpac /tsn:127.0.0.1 /tdn:LIBRARY /TargetTrustServerCertificate:True /tu:<NOME> "/tp:<SENHA>"
+>```
+- 6. Crie um arquivo no diretorio raiz do projeto chamado `appsettings.Development.json` e cole esse codigo:
+>```json
+>{
+>    "ConnectionStrings": {
+>        "SqlDatabase": "Server=localhost,1433;Database=LIBRARY;User Id=<NOME>;Password=<SENHA>;Encrypt=True;TrustServerCertificate=True;"
+>    },
+>    "SystemAcess": {
+>        "AdminPassword": "mxM4VPgVOdevdIxT",
+>        "AdminEmail": "ito@email.com"
+>    }
+>}
+>```
+Em seguida, preencha seu nome de usuario e sua senha na connection string presente no atributo "SqlDatabase"
 
 - Antes de executar:
-Para acessar a interface de usuario, é possivel cadastre um novo usuario comum, no entanto, não é possivel criar uma conta admin por meio da inteface. Para isso, você pode acessar as informações de uma conta admin no arquivo `appsettings.json` e se registrar com elas, de forma que será possivel acessar a interface de admin.
+Para acessar a interface de usuario, é possivel cadastrar um novo usuario comum, no entanto, não é possivel criar uma conta admin por meio da inteface. Para isso, você pode acessar as informações de uma conta admin no arquivo `appsettings.Development.json` e se registrar com elas, de forma que será possivel acessar a interface de admin.
 
-- 5: Iniciar a execução
+- 7: Iniciar a execução
 >    ```Bash
 >    dotnet run
 >    ```
