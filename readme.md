@@ -29,16 +29,22 @@ O repositorio inclui um arquivo .bacpa, que basta importa-lo para começar a uti
 >    ```Bash
 >    git clone https://github.com/GuilhermeMorais81/LibrarySys.git
 >    ```
-- 3: Fazer o build do projeto
+
+- 3. instalar as dependencias
+>    ```Bash
+>    dotnet restore
+>    ```
+
+- 4. Fazer o build do projeto
 >    ```Bash
 >    dotnet build
 >    ```
-- 4. Você deve ter o SQL Server 2025 instalado e o [utilitário SqlPackage](https://learn.microsoft.com/en-us/sql/tools/sqlpackage/sqlpackage-download) disponível (Lembre-se de ter instalado o .NET runtime 10.0.10, porque versões mais antigas podem gerar erros ao fazer a importação do banco de dados), além de já possuir uma conexão ativa com o localhost.
-- 5. Execute o seguinte comando no diretorio raiz do projeto (é necessario preencher seu nome de usuario e sua senha):
+- 5. Você deve ter o SQL Server 2025 instalado e o [utilitário SqlPackage](https://learn.microsoft.com/en-us/sql/tools/sqlpackage/sqlpackage-download) disponível (Lembre-se de ter instalado o .NET runtime 10.0.10, porque versões mais antigas podem gerar erros ao fazer a importação do banco de dados), além de já possuir uma conexão ativa com o localhost.
+- 6. Execute o seguinte comando no diretorio raiz do projeto (é necessario preencher seu nome de usuario e sua senha):
 >```bash
 >   sqlpackage /a:import /sf:./database.bacpac /tsn:127.0.0.1 /tdn:LIBRARY /TargetTrustServerCertificate:True /tu:<NOME> "/tp:<SENHA>"
 >```
-- 6. Crie um arquivo no diretorio raiz do projeto chamado `appsettings.Development.json` e cole esse codigo:
+- 7. Crie um arquivo no diretorio raiz do projeto chamado `appsettings.Development.json` e cole esse codigo:
 >```json
 >{
 >    "ConnectionStrings": {
@@ -55,7 +61,7 @@ Em seguida, preencha seu nome de usuario e sua senha na connection string presen
 - Antes de executar:
 Para acessar a interface de usuario, é possivel cadastrar um novo usuario comum, no entanto, não é possivel criar uma conta admin por meio da inteface. Para isso, você pode acessar as informações de uma conta admin no arquivo `appsettings.Development.json` e se registrar com elas, de forma que será possivel acessar a interface de admin.
 
-- 7: Iniciar a execução
+- 8. Iniciar a execução
 >    ```Bash
 >    dotnet run
 >    ```
