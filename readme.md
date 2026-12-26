@@ -76,7 +76,7 @@ O usuario interage com o programa por meio do console.
 >5 - Delete a book<br>
 >6 - Add author<br>
 >7 - Exit 
-- No menu acima, por exemplo, o usuario deve digitar o numero correspondente a opção e clicar ENTER. É Importante ressaltar que ao digitar o input, o usuario precisa selecionar ENTER para envia-lo.
+- No menu acima, por exemplo, o usuario deve digitar o numero correspondente a opção e clicar ENTER.
 
 ## Como usar a interface - Adicionando um livro
 
