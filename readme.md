@@ -100,7 +100,7 @@ No exemplo a seguir, o usuario adiciona um livro ao sistema:
 
 ## Contribuição
 
-Caso você deseje reportar um bug, possiveis funcionalidades novas ou fazer comentarios relevantes relacionados ao sistema, pode me contatar pelo email registrado em meu perfil.
+Caso você deseje reportar um bug, possiveis funcionalidades novas ou fazer comentarios relevantes relacionados ao sistema, sinta-se a vontade em abrir um issue nesse repositorio.
 
 ## Licenças
 
